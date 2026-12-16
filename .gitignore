@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Personal workspace data (kept strictly local)
+workspace/channel-profile.md
+workspace/series-plan.md
+workspace/reference-videos/*
+!workspace/reference-videos/.gitkeep
+workspace/01_drafts/*
+!workspace/01_drafts/.gitkeep
+workspace/02_finals/*
+!workspace/02_finals/.gitkeep
+
+# Generated media & temp files
+*.mp4
+*.mov
+*.wav
+*.mp3
+!template/public/sfx_tach.wav
+!template/public/sfx_ting.wav
+template/public/voice_*.mp3
+template/public/bgm.mp3
+.DS_Store
+Thumbs.db

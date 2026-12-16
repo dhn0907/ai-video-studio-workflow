@@ -1,2 +1,123 @@
-# ai-video-studio-workflow
-AI Video Studio Workflow (v3.3) — 6-phase Maker-Checker pipeline for 9:16 short-form knowledge videos (Remotion + faster-whisper + VieNeu-TTS + FFmpeg + Asset &amp; Final QA).
+# AI Short Video Factory (Knowledge Series Edition · v3.3)
+
+> Hệ thống sản xuất **video ngắn chia sẻ kiến thức (9:16 · 45–60 giây)** theo mô hình **Xưởng phim AI 6 Khâu (Đội Làm ↔ Đội Soi độc lập ở từng khâu)**, chạy 100% trên máy cá nhân với chi phí dựng **0 đồng**.
+
+---
+
+## Hệ thống này làm được gì?
+
+Thay vì một đoạn code làm video cứng nhắc, kho này được thiết kế như một **trợ lý dựng xưởng video có thể cá nhân hóa cho bất kỳ kênh chia sẻ kiến thức nào**:
+
+1. **Khâu 0 — Tự học gu chủ kênh (chỉ làm 1 lần khi mới tải về):**
+   - **Phỏng vấn nhanh (Grill-me):** AI hỏi 6 câu để hiểu rõ lĩnh vực, đối tượng khán giả, tông giọng và cách xưng hô của bạn.
+   - **Học phong cách từ 3–5 video mẫu:** Bạn thả 3–5 video mình thích vào `workspace/reference-videos/`, AI tự trích khung hình, phân tích màu sắc, bố cục, tốc độ đọc và tự cập nhật file `template/src/theme.ts`.
+   - **Hoạch định cả Mùa (5–10 tập):** Lên lộ trình nhiều tập liền mạch từ cơ bản đến nâng cao trước khi viết kịch bản.
+
+2. **Quy trình sản xuất 6 Khâu chuẩn (v3.3):**
+   - **Khâu 1 · Nghiên cứu & Chốt phong cách:** Nghiên cứu chủ đề, thị hiếu người xem, số liệu thật và phản biện độc lập trước khi viết.
+   - **Khâu 2 · Viết kịch bản & Khử văn AI:** Viết kịch bản `.json`, lọc mùi văn AI cho tự nhiên như người thật nói chuyện (tham chiếu `blader/humanizer`), có vai Phản biện (Critic) chấm độc lập `≥ 85/100`.
+   - **Khâu 3 · Phòng Đạo cụ & Tư liệu (100% Asset Pack + Asset QA):**
+     - Gom đủ ảnh chụp thật / logo thật sạch watermark (Pixabay, Pexels, Unsplash, Pinterest).
+     - Thu giọng AI **VieNeu-TTS** (48kHz ấm áp, cấm cắt cụt tiếng) hoặc dùng giọng thu thật của bạn.
+     - Chạy **Whisper (`faster-whisper`)** qua `pipeline/transcribe_words.py` để đo mốc thời gian **chính xác tới từng chữ (mili-giây)**.
+     - Chuẩn bị nhạc nền thật không bản quyền (**Pixabay Music**) và tiếng động phòng thu CC0 (**`wyzowl/sfx-kit`**).
+   - **Khâu 4 · Dựng hình mặc định bằng Remotion + Whisper & Đóng gói FFmpeg:**
+     - **Remotion + Whisper** làm động cơ mặc định cho **cả video cơ bản lẫn nâng cao** (phụ đề chạy sáng màu từng chữ, chuyển động đa dạng có kiểm soát, biểu đồ số liệu động, đồ họa 3D hoặc chạy hàng loạt từ Excel/CSV).
+     - Đóng gói FFmpeg 1 lượt `-c:v copy` (~3 giây/video) đạt chuẩn màu **`bt709`** và âm lượng **`-14.5 LUFS` / `-2.0 dBFS`**.
+     - *(Tùy chọn bổ trợ: hỗ trợ thêm `HyperFrames` nếu bạn cần quay nhanh web-capture hoặc dựng lại video talking-head).*
+   - **Khâu 5 · Kiểm duyệt Thành phẩm Độc lập (Final QA):** Tự xuất **1 tấm Ảnh lưới 9 khung** (soi đủ cả đầu & cuối cảnh kết) + đo thông số kỹ thuật, đạt `≥ 85/100` mới trình bạn duyệt.
+   - **Khâu 6 · Chốt Phát hành:** Chỉ đẩy sang `workspace/02_finals/` khi bạn bấm duyệt, kèm caption/hashtag và cập nhật sổ chống lỗi.
+
+---
+
+## Hệ sinh thái mã nguồn mở khuyên dùng kèm theo
+- **Giọng đọc tiếng Việt tự nhiên:** `pnnbao97/VieNeu-TTS`
+- **Chấm mốc phụ đề từng chữ siêu nhẹ trên CPU:** `SYSTRAN/faster-whisper` *(đã tích hợp sẵn trong `pipeline/transcribe_words.py`)*
+- **Kho 320 tiếng động phòng thu CC0:** `wyzowl/sfx-kit`
+- **Khử mùi văn AI cho kịch bản tự nhiên:** `blader/humanizer`
+- **Kỹ năng chiến lược nội dung & viết Hook/CTA:** `coreyhaines31/marketingskills`
+- **Nhạc nền & ảnh thật miễn phí bản quyền:** Pixabay Music, Pexels, Unsplash
+
+---
+
+## Cấu trúc thư mục
+
+```text
+ai-short-video-factory/
+├── AGENTS.md                        ← File "Tổng đạo diễn" quy trình 6 Khâu v3.3 cho AI đọc đầu tiên
+├── README.md                        ← Hướng dẫn sử dụng
+├── LICENSE                          ← Giấy phép MIT
+├── .gitignore                       ← Chặn file nặng (.mp4, .wav) & dữ liệu riêng tư
+│
+├── prompts/                         ← Bộ luật vận hành 6 khâu (trung lập 100%)
+│   ├── 00-onboarding-interview.md   ← Phỏng vấn hiểu gu chủ kênh (Grill-me)
+│   ├── 00b-style-extractor.md       ← Mổ xẻ 3–5 video mẫu → tự cập nhật theme.ts
+│   ├── 00c-series-planner.md        ← Hoạch định chuỗi 5–10 tập liền mạch
+│   ├── 01-script-rules.md           ← Quy tắc viết kịch bản 45–60s ra định dạng JSON
+│   ├── 02-critic-review.md          ← Bảng phản biện độc lập (có mục khử mùi văn AI)
+│   ├── 02b-asset-pack-checklist.md  ← Bảng kiểm kê 100% Đạo cụ & Tư liệu (Khâu 3 + Asset QA)
+│   ├── 03-qc-checklist.md           ← Bảng kiểm duyệt Final QA 4 tiêu chí / 100 điểm
+│   └── ANTI_PATTERNS.md             ← Sổ tay các lỗi cấm kỵ đã rút kinh nghiệm
+│
+├── template/                        ← Khuôn đúc video Remotion dùng chung (mặc định)
+│   ├── src/
+│   │   ├── theme.ts                 ← Đổi màu chủ đạo, phông chữ, phong cách tại 1 chỗ
+│   │   ├── VideoTemplate.tsx        ← 7 bố cục (Hook, 4 ô, So sánh, Quy trình, Chốt ấm, CTA)
+│   │   ├── Root.tsx
+│   │   └── index.ts
+│   └── public/                      ← Chứa tiếng động ngắn + nhạc nền Pixabay tự chọn
+│
+├── pipeline/                        ← Cỗ máy tự động chạy trên máy cá nhân
+│   ├── run_batch.py                 ← Thu giọng → Dựng Remotion → Đóng gói 3s → Ảnh lưới QC
+│   ├── transcribe_words.py          ← Whisper (faster-whisper) chấm mốc thời gian từng chữ
+│   ├── extract_style_frames.py      ← Trích ảnh lưới từ 3–5 video mẫu để AI học phong cách
+│   └── requirements.txt
+│
+├── examples/                        ← Ví dụ mẫu trung lập để chạy thử ngay
+│   └── sample_episode.json
+│
+└── workspace/                       ← Dữ liệu riêng trên máy bạn (được .gitignore bảo vệ)
+    ├── channel-profile.example.md   ← Mẫu hồ sơ kênh
+    ├── reference-videos/            ← Thả 3–5 video đúng gu của bạn vào đây
+    ├── 01_drafts/                   ← Nơi AI tự do dựng nháp và sửa lỗi
+    └── 02_finals/                   ← Nơi lưu bản chốt sau khi bạn duyệt
+```
+
+---
+
+## Cài đặt & Chạy thử trong 3 phút
+
+### Yêu cầu công cụ nền (miễn phí, cài 1 lần)
+- **Python 3.10 – 3.12**
+- **Node.js 20+**
+- **FFmpeg** (đã thêm vào biến môi trường `PATH`, hoặc cấu hình qua biến `FFMPEG_PATH` / `FFPROBE_PATH`)
+
+### Bước 1 · Cài thư viện
+```bash
+# 1. Cài thư viện Python (VieNeu-TTS + faster-whisper + xử lý âm thanh)
+pip install -r pipeline/requirements.txt
+
+# 2. Cài thư viện cho Khuôn đúc Remotion
+cd template
+npm install
+cd ..
+```
+
+### Bước 2 · Chạy thử ví dụ mẫu có sẵn
+```bash
+# Xuất thử 1 tập mẫu trọn gói (giọng -> video Remotion -> master FFmpeg -> lưới QC)
+python pipeline/run_batch.py --input examples/sample_episode.json
+
+# (Tùy chọn) Chạy Whisper đo mốc từng chữ cho bất kỳ file giọng đọc / ghi âm nào
+python pipeline/transcribe_words.py path/to/voice.mp3 workspace/01_drafts/whisper_words.json --model small
+```
+
+### Bước 3 · Cá nhân hóa theo kênh của bạn (Khuyên dùng với Trợ lý AI)
+Mở thư mục này trong một trợ lý AI (Antigravity, Cursor, Claude Code...), chỉ cần nhắn đúng 1 câu:
+
+> *"Đọc `AGENTS.md` và bắt đầu Khâu 0: phỏng vấn hiểu gu kênh của mình, sau đó phân tích các video mẫu mình đã thả trong `workspace/reference-videos/` để cập nhật giao diện."*
+
+---
+
+## Giấy phép
+Phát hành theo giấy phép **MIT** — bạn hoàn toàn tự do sử dụng, tùy biến, học hỏi và chia sẻ lại.

@@ -1,0 +1,120 @@
+{
+  "id": "sample-episode",
+  "scenes": [
+    {
+      "id": "s1_hook",
+      "badge": "SERIES KIẾN THỨC · TẬP MẪU",
+      "layout": "hook_stat",
+      "sfx": "none",
+      "pause_after": 0.65,
+      "data": {
+        "leftVal": "10 PHÚT",
+        "leftSub": "DỌN BÀN",
+        "arrow": "→",
+        "rightVal": "2 GIỜ",
+        "rightSub": "TẬP TRUNG",
+        "rightColor": "green",
+        "punchline": "GÓC LÀM VIỆC GỌN = ĐẦU ÓC NHẸ"
+      },
+      "lines": [
+        {
+          "tts": "Nhiều người ngồi vào bàn làm việc nhưng mất cả nửa tiếng vẫn chưa vào guồng được.",
+          "cap": "Ngồi vào bàn làm việc nhưng mất nửa tiếng vẫn chưa vào guồng?",
+          "hl": ["nửa", "tiếng", "guồng"]
+        },
+        {
+          "tts": "Nguyên nhân thường nằm ngay trên mặt bàn. Chỉ cần ba bước gọn gàng sau đây để đổi khác ngay hôm nay.",
+          "cap": "Chỉ cần 3 bước gọn gàng sau đây để tập trung tốt hơn.",
+          "hl": ["3", "bước", "tập", "trung"]
+        }
+      ]
+    },
+    {
+      "id": "s2_steps",
+      "badge": "3 BƯỚC ĐƠN GIẢN",
+      "layout": "flow_steps",
+      "title": "3 bước dọn",
+      "highlightTitle": "góc làm việc",
+      "sfx": "tach",
+      "pause_after": 0.65,
+      "data": {
+        "steps": [
+          {
+            "num": "1",
+            "title": "Chỉ giữ 3 món đang dùng",
+            "sub": "Máy tính, sổ tay và một ly nước — cất mọi thứ còn lại"
+          },
+          {
+            "num": "2",
+            "title": "Đặt điện thoại ngoài tầm tay",
+            "sub": "Tránh thói quen cầm lên xem thông báo mỗi 5 phút"
+          },
+          {
+            "num": "3",
+            "title": "Ánh sáng đủ ấm & rõ",
+            "sub": "Giảm mỏi mắt khi làm việc liên tục nhiều giờ"
+          }
+        ]
+      },
+      "lines": [
+        {
+          "tts": "Bước một, chỉ giữ lại đúng ba món đang dùng trên bàn là máy tính, sổ tay và một ly nước.",
+          "cap": "Bước 1: chỉ giữ lại 3 món đang dùng ngay trên bàn.",
+          "hl": ["Bước", "1", "3", "món"]
+        },
+        {
+          "tts": "Bước hai, đặt điện thoại xa tầm với để không bị thông báo cắt ngang mạch suy nghĩ.",
+          "cap": "Bước 2: đặt điện thoại xa tầm với để không bị cắt mạch.",
+          "hl": ["Bước", "2", "điện", "thoại"]
+        },
+        {
+          "tts": "Bước ba, chỉnh ánh sáng vừa đủ rõ để mắt đỡ mỏi khi cần tập trung sâu.",
+          "cap": "Bước 3: chỉnh ánh sáng đủ rõ để mắt đỡ mỏi.",
+          "hl": ["Bước", "3", "ánh", "sáng"]
+        }
+      ]
+    },
+    {
+      "id": "s3_warm",
+      "badge": "SERIES KIẾN THỨC · TẬP MẪU",
+      "layout": "warm_text",
+      "sfx": "none",
+      "pause_after": 0.65,
+      "data": {
+        "line1": "Không cần góc làm việc đắt tiền.",
+        "line2": "Chỉ cần một mặt bàn đủ gọn cho sự tập trung."
+      },
+      "lines": [
+        {
+          "tts": "Không cần một góc làm việc đắt tiền. Chỉ cần một mặt bàn đủ gọn để bạn tập trung trọn vẹn.",
+          "cap": "",
+          "hl": [],
+          "hideCaption": true
+        }
+      ]
+    },
+    {
+      "id": "s4_cta",
+      "badge": "CHẠY THỬ THÀNH CÔNG",
+      "layout": "cta_choice",
+      "sfx": "ting",
+      "pause_after": 1.0,
+      "data": {
+        "heading": "Bạn muốn áp dụng bước nào ngay hôm nay?",
+        "choices": [
+          { "num": "1", "label": "Dọn gọn bàn còn đúng 3 món" },
+          { "num": "2", "label": "Đặt điện thoại xa tầm với" }
+        ],
+        "cta": "Bình luận 1 hoặc 2 để thử ngay!"
+      },
+      "lines": [
+        {
+          "tts": "Bạn muốn thử bước dọn bàn hay cất điện thoại trước, bình luận số một hoặc số hai nhé.",
+          "cap": "",
+          "hl": [],
+          "hideCaption": true
+        }
+      ]
+    }
+  ]
+}
